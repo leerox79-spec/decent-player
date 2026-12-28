@@ -25,7 +25,15 @@ jobs:
 
       - name: Build debug APK
         working-directory: driver/Felicity
-        run: bash gradlew :music:assembleDebug --stacktrace
+        run: |
+          set -o pipefail
+          bash gradlew :music:assembleDebug 2>&1 | tee "$GITHUB_WORKSPACE/build.log"
+
+      - name: Show error
+        if: failure()
+        run: |
+          grep -m 30 -E "error:|^e: |CMake Error" build.log || true
+          grep -A 25 "What went wrong" build.log || true
 
       - uses: actions/upload-artifact@v4
         with:
