@@ -9,6 +9,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          repository: Ma145/decent-player
           ref: v0.1.0-libs
 
       - uses: actions/setup-java@v4
