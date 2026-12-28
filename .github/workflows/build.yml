@@ -35,4 +35,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: felicity-decent-apk
-          path: driver/Felicity/app/build/outputs/apk/debug/*.apk
+          path: |
+            driver/Felicity/**/build/outputs/apk/**/*.apk
+            **/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
